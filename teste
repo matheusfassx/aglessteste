@@ -1,0 +1,1743 @@
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agless.ai — Marketing sem agência</title>
+<meta name="description" content="A inteligência artificial que substitui sua agência de marketing. Criativos, copy, campanhas e otimização no Meta Ads — automaticamente, 24 horas por dia.">
+<meta property="og:title" content="Agless.ai — Marketing sem agência">
+<meta property="og:description" content="A IA que substitui sua agência. Do briefing ao ar em minutos. Teste 7 dias grátis.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --obsidian: #0A0A0A;
+  --graphite: #141414;
+  --graphite-2: #1C1C1C;
+  --signal: #E2F04A;
+  --signal-dim: #C9D637;
+  --signal-glow: rgba(226,240,74,0.15);
+  --chalk: #F7F7F5;
+  --chalk-dim: #EAEAE5;
+  --mute: #6B6B6B;
+  --mute-2: #9A9A9A;
+  --border: rgba(255,255,255,0.08);
+  --border-2: rgba(255,255,255,0.14);
+  --border-3: rgba(255,255,255,0.22);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter Tight', sans-serif;
+  background: var(--obsidian);
+  color: #FFFFFF;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+::selection { background: var(--signal); color: var(--obsidian); }
+
+.serif { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; letter-spacing: -0.02em; }
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── NAV ─────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 14px 0;
+  background: rgba(10,10,10,0.72);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border-bottom: 0.5px solid var(--border);
+  transition: padding 0.3s ease;
+}
+nav.scrolled { padding: 10px 0; background: rgba(10,10,10,0.88); }
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1240px; margin: 0 auto; padding: 0 24px;
+}
+.logo {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  display: flex; align-items: baseline;
+  text-decoration: none;
+}
+.logo .ag { color: #FFF; }
+.logo .less { color: rgba(255,255,255,0.35); }
+.logo .ai { color: var(--signal); }
+
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: #FFF; }
+
+.btn-cta {
+  background: var(--signal);
+  color: var(--obsidian) !important;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.btn-cta:hover {
+  background: var(--signal-dim);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(226,240,74,0.2);
+}
+.btn-cta.large { padding: 16px 28px; font-size: 15px; }
+.btn-cta svg { width: 14px; height: 14px; transition: transform 0.2s; }
+.btn-cta:hover svg { transform: translateX(2px); }
+
+@media (max-width: 860px) {
+  .nav-links a:not(.btn-cta) { display: none; }
+}
+
+/* ── HERO ────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at center, black 10%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at center, black 10%, transparent 75%);
+}
+.hero-blob {
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 720px;
+  height: 720px;
+  background: var(--signal);
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.14;
+  animation: float 14s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-blob-2 {
+  position: absolute;
+  bottom: -20%;
+  left: -15%;
+  width: 500px;
+  height: 500px;
+  background: #1a4cff;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.06;
+  animation: float 16s ease-in-out infinite reverse;
+  pointer-events: none;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-40px, 50px); }
+}
+
+.hero-content { position: relative; z-index: 2; max-width: 980px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(226,240,74,0.08);
+  border: 0.5px solid rgba(226,240,74,0.28);
+  color: var(--signal);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.6s 0.1s forwards;
+}
+.hero-badge .dot {
+  width: 6px; height: 6px;
+  background: var(--signal);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 12px var(--signal);
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.5); }
+}
+
+h1.hero-title {
+  font-size: clamp(42px, 7.5vw, 96px);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+h1.hero-title .line { display: block; }
+h1.hero-title .em { color: var(--signal); }
+h1.hero-title .strike {
+  position: relative;
+  color: rgba(255,255,255,0.32);
+  display: inline-block;
+}
+h1.hero-title .strike::after {
+  content: '';
+  position: absolute;
+  left: -6px; right: -6px;
+  top: 52%;
+  height: 5px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: strikeAnim 0.5s 1.2s forwards;
+  box-shadow: 0 0 20px var(--signal-glow);
+}
+@keyframes strikeAnim { to { transform: scaleX(1); } }
+
+.hero-sub {
+  font-size: clamp(17px, 1.8vw, 21px);
+  color: rgba(255,255,255,0.66);
+  max-width: 640px;
+  margin-bottom: 40px;
+  line-height: 1.55;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-sub strong { color: #FFF; font-weight: 500; }
+
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+.btn-ghost {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 400;
+  padding: 16px 26px;
+  border-radius: 999px;
+  border: 0.5px solid var(--border-2);
+  transition: background 0.2s, border-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.04); border-color: var(--border-3); }
+
+.hero-trust {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+  flex-wrap: wrap;
+}
+.hero-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-trust svg { width: 13px; height: 13px; color: var(--signal); }
+
+.hero-meta-preview {
+  margin-top: 80px;
+  padding: 20px 28px;
+  background: var(--graphite);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+  position: relative;
+  z-index: 2;
+}
+.hero-meta-preview::before {
+  content: 'Ao vivo';
+  position: absolute;
+  top: -11px;
+  left: 20px;
+  background: var(--signal);
+  color: var(--obsidian);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.hmp-stat { flex: 1; min-width: 120px; }
+.hmp-stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--mute-2); margin-bottom: 4px; }
+.hmp-stat-val { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+.hmp-stat-val .up { color: var(--signal); font-size: 12px; margin-left: 6px; }
+.hmp-divider { width: 1px; height: 36px; background: var(--border); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── LOGO STRIP ─────────────────────────────────── */
+.logo-strip {
+  padding: 40px 0 20px;
+  border-top: 0.5px solid var(--border);
+}
+.logo-strip-label {
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mute-2);
+  margin-bottom: 24px;
+}
+.logo-strip-marquee {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 56px;
+  flex-wrap: wrap;
+  opacity: 0.5;
+}
+.logo-strip-marquee span {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.02em;
+}
+
+/* ── SECTION COMMONS ─────────────────────────────── */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mute-2);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--signal);
+}
+h2.section-title {
+  font-size: clamp(34px, 5.2vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  margin-bottom: 28px;
+  max-width: 920px;
+}
+h2.section-title em { color: var(--signal); font-style: normal; }
+h2.section-title .serif { color: rgba(255,255,255,0.9); }
+
+.section-sub {
+  font-size: 17px;
+  color: rgba(255,255,255,0.6);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* ── COMPARE ─────────────────────────────────────── */
+.compare {
+  padding: 120px 0 60px;
+  border-top: 0.5px solid var(--border);
+  position: relative;
+}
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 60px;
+}
+@media (max-width: 768px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+.compare-col {
+  padding: 40px 36px;
+  border-radius: 20px;
+  border: 0.5px solid var(--border);
+  background: var(--graphite);
+  position: relative;
+}
+.compare-col.old { opacity: 0.72; }
+.compare-col.new {
+  background: linear-gradient(180deg, #1a1a1a 0%, #0f0f0f 100%);
+  border: 0.5px solid rgba(226,240,74,0.3);
+  box-shadow: 0 0 60px rgba(226,240,74,0.05);
+}
+.compare-col h3 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 28px;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.compare-col.new h3 .dot {
+  width: 8px; height: 8px;
+  background: var(--signal);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--signal);
+  animation: pulse 2s infinite;
+}
+.compare-col ul { list-style: none; }
+.compare-col li {
+  padding: 14px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: rgba(255,255,255,0.78);
+  border-top: 0.5px solid var(--border);
+  line-height: 1.5;
+}
+.compare-col li:first-child { border-top: none; }
+.compare-col li svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+.compare-col.old li { text-decoration: line-through; text-decoration-color: rgba(255,255,255,0.25); }
+
+/* ── HOW ────────────────────────────────────────── */
+.how {
+  padding: 120px 0;
+  background: var(--chalk);
+  color: var(--obsidian);
+  position: relative;
+  overflow: hidden;
+}
+.how .eyebrow { color: var(--mute); }
+.how .eyebrow::before { background: var(--obsidian); }
+.how h2.section-title { color: var(--obsidian); }
+.how h2.section-title em {
+  color: var(--obsidian);
+  background: var(--signal);
+  padding: 0 10px;
+  font-style: normal;
+  border-radius: 4px;
+}
+.how .section-sub { color: var(--mute); }
+
+.how-steps { margin-top: 80px; position: relative; }
+.step {
+  display: grid;
+  grid-template-columns: 90px 1fr 1fr;
+  gap: 40px;
+  padding: 56px 0;
+  border-top: 0.5px solid rgba(0,0,0,0.1);
+  align-items: center;
+}
+.step:last-child { border-bottom: 0.5px solid rgba(0,0,0,0.1); }
+@media (max-width: 900px) {
+  .step { grid-template-columns: 60px 1fr; gap: 20px; padding: 40px 0; }
+  .step-visual { grid-column: 1 / -1; margin-top: 20px; }
+}
+.step-num {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 68px;
+  color: var(--obsidian);
+  line-height: 1;
+  opacity: 0.9;
+}
+.step-content h3 {
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+.step-content p {
+  font-size: 16px;
+  color: var(--mute);
+  line-height: 1.65;
+  max-width: 480px;
+}
+.step-content .step-tag {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 12px;
+  background: var(--obsidian);
+  color: var(--signal);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.step-visual {
+  background: #FFF;
+  border-radius: 16px;
+  padding: 24px;
+  border: 0.5px solid rgba(0,0,0,0.08);
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+/* Visual 1 — scanner */
+.scanner {
+  position: relative;
+  height: 180px;
+  background: var(--obsidian);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.scanner-line {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--signal), transparent);
+  animation: scan 2.4s infinite linear;
+  box-shadow: 0 0 20px var(--signal);
+}
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 1; }
+  95% { opacity: 1; }
+  100% { transform: translateY(180px); opacity: 0; }
+}
+.scanner-ad {
+  position: absolute;
+  background: rgba(255,255,255,0.05);
+  border: 0.5px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.55);
+  padding: 8px;
+  font-weight: 500;
+  animation: adAppear 3.2s infinite;
+}
+.scanner-ad:nth-child(2) { top: 20px; left: 20px; width: 80px; height: 50px; animation-delay: 0.2s; }
+.scanner-ad:nth-child(3) { top: 25px; right: 20px; width: 80px; height: 50px; animation-delay: 0.6s; }
+.scanner-ad:nth-child(4) { bottom: 20px; left: 30px; width: 90px; height: 50px; animation-delay: 1s; }
+.scanner-ad:nth-child(5) { bottom: 20px; right: 30px; width: 90px; height: 50px; animation-delay: 1.4s; }
+@keyframes adAppear {
+  0%, 100% { opacity: 0.3; border-color: rgba(255,255,255,0.1); }
+  40% { opacity: 1; border-color: var(--signal); color: var(--signal); }
+}
+
+/* Visual 2 — creative grid */
+.gen-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  height: 180px;
+}
+.gen-tile {
+  background: var(--obsidian);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: tileIn 0.5s forwards, tileShimmer 4s infinite;
+}
+.gen-tile:nth-child(1) { animation-delay: 0s, 0s; }
+.gen-tile:nth-child(2) { animation-delay: 0.15s, 0.5s; }
+.gen-tile:nth-child(3) { animation-delay: 0.3s, 1s; }
+.gen-tile:nth-child(4) { animation-delay: 0.45s, 1.5s; }
+.gen-tile:nth-child(5) { animation-delay: 0.6s, 2s; background: var(--signal); }
+.gen-tile:nth-child(6) { animation-delay: 0.75s, 2.5s; }
+.gen-tile::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 0.5px solid rgba(255,255,255,0.15);
+  border-radius: 3px;
+}
+.gen-tile:nth-child(5)::before { border-color: rgba(0,0,0,0.15); }
+.gen-tile::after {
+  content: '';
+  position: absolute;
+  inset: 14px 8px auto 8px;
+  height: 6px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+}
+.gen-tile:nth-child(5)::after { background: rgba(0,0,0,0.15); }
+@keyframes tileIn {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes tileShimmer {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+/* Visual 3 — meta dashboard */
+.meta-dash {
+  background: var(--obsidian);
+  border-radius: 10px;
+  padding: 16px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.meta-dash-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+.meta-dash-title .live { display: flex; align-items: center; gap: 4px; color: var(--signal); }
+.meta-dash-title .live-dot { width: 5px; height: 5px; background: var(--signal); border-radius: 50%; animation: pulse 2s infinite; }
+.meta-dash-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+}
+.meta-dash-dot { width: 6px; height: 6px; background: var(--signal); border-radius: 50%; flex-shrink: 0; animation: pulse 2s infinite; }
+.meta-dash-name { flex: 0 0 auto; min-width: 80px; font-family: monospace; font-size: 10px; }
+.meta-dash-bar { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+.meta-dash-bar-fill { height: 100%; background: var(--signal); border-radius: 2px; width: 0; }
+.meta-dash-row:nth-child(2) .meta-dash-bar-fill { animation: grow1 2s 0.2s forwards; }
+.meta-dash-row:nth-child(3) .meta-dash-bar-fill { animation: grow2 2s 0.5s forwards; }
+.meta-dash-row:nth-child(4) .meta-dash-bar-fill { animation: grow3 2s 0.8s forwards; }
+.meta-dash-row:nth-child(5) .meta-dash-bar-fill { animation: grow4 2s 1.1s forwards; }
+@keyframes grow1 { to { width: 85%; } }
+@keyframes grow2 { to { width: 62%; } }
+@keyframes grow3 { to { width: 94%; } }
+@keyframes grow4 { to { width: 73%; } }
+.meta-dash-val { color: var(--signal); font-weight: 500; width: 34px; text-align: right; font-size: 10px; }
+
+/* Visual 4 — optimization loop */
+.opt-loop {
+  position: relative;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--obsidian);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.opt-circle {
+  width: 140px; height: 140px;
+  border: 1px dashed rgba(255,255,255,0.2);
+  border-radius: 50%;
+  position: relative;
+  animation: spin 16s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.opt-node {
+  position: absolute;
+  width: 44px; height: 44px;
+  background: var(--signal);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--obsidian);
+  font-weight: 500;
+  animation: spinBack 16s linear infinite;
+  box-shadow: 0 0 20px rgba(226,240,74,0.3);
+}
+@keyframes spinBack { to { transform: rotate(-360deg); } }
+.opt-node:nth-child(1) { top: -22px; left: 50%; margin-left: -22px; }
+.opt-node:nth-child(2) { right: -22px; top: 50%; margin-top: -22px; background: rgba(226,240,74,0.18); color: var(--signal); box-shadow: none; }
+.opt-node:nth-child(3) { bottom: -22px; left: 50%; margin-left: -22px; background: rgba(226,240,74,0.18); color: var(--signal); box-shadow: none; }
+.opt-node:nth-child(4) { left: -22px; top: 50%; margin-top: -22px; background: rgba(226,240,74,0.18); color: var(--signal); box-shadow: none; }
+.opt-center {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--obsidian);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: 0 0 40px rgba(226,240,74,0.4);
+}
+
+/* ── SEGMENTS ──────────────────────────────────── */
+.segments { padding: 120px 0; border-top: 0.5px solid var(--border); }
+.seg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 60px;
+}
+@media (max-width: 900px) { .seg-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .seg-grid { grid-template-columns: 1fr; } }
+.seg-card {
+  padding: 28px 24px;
+  border: 0.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--graphite);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.seg-card:hover {
+  border-color: rgba(226,240,74,0.3);
+  transform: translateY(-3px);
+}
+.seg-icon {
+  width: 40px; height: 40px;
+  background: rgba(226,240,74,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  color: var(--signal);
+}
+.seg-icon svg { width: 20px; height: 20px; }
+.seg-card h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  letter-spacing: -0.015em;
+}
+.seg-card p {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.55;
+}
+
+/* ── BENCHMARK ──────────────────────────────────── */
+.benchmark { padding: 120px 0; border-top: 0.5px solid var(--border); }
+.bench-table {
+  margin-top: 60px;
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--graphite);
+}
+.bench-row {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1.8fr;
+  padding: 20px 28px;
+  align-items: center;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.bench-row:last-child { border-bottom: none; }
+.bench-row.header {
+  background: rgba(255,255,255,0.02);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mute-2);
+  font-weight: 500;
+}
+.bench-row.us {
+  background: rgba(226,240,74,0.05);
+  border-top: 0.5px solid rgba(226,240,74,0.2);
+  border-bottom: 0.5px solid rgba(226,240,74,0.2);
+}
+.bench-row.us .bench-name { color: var(--signal); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.bench-row.us .bench-name::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--signal);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--signal);
+}
+.bench-name { color: rgba(255,255,255,0.85); }
+.bench-price { color: rgba(255,255,255,0.85); font-weight: 500; }
+.bench-incl { color: rgba(255,255,255,0.6); font-size: 13px; }
+.bench-scope { color: rgba(255,255,255,0.55); font-size: 13px; }
+.bench-row.us .bench-scope { color: rgba(255,255,255,0.75); }
+.bench-row.us .bench-incl { color: var(--signal); }
+@media (max-width: 760px) {
+  .bench-row { grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px 20px; }
+  .bench-row.header .bench-incl, .bench-row.header .bench-scope { display: none; }
+  .bench-row .bench-incl, .bench-row .bench-scope { grid-column: 1 / -1; font-size: 12px; padding-top: 2px; }
+}
+
+/* ── PRICING ───────────────────────────────────── */
+.pricing { padding: 120px 0; border-top: 0.5px solid var(--border); }
+.pricing-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.toggle {
+  display: inline-flex;
+  background: var(--graphite);
+  border: 0.5px solid var(--border);
+  border-radius: 999px;
+  padding: 4px;
+}
+.toggle button {
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  border: none;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
+.toggle button.active { background: var(--signal); color: var(--obsidian); }
+.toggle button .save {
+  font-size: 10px;
+  margin-left: 6px;
+  background: rgba(0,0,0,0.15);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media (max-width: 900px) { .plans { grid-template-columns: 1fr; } }
+
+.plan {
+  background: var(--graphite);
+  border: 0.5px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.plan:hover { transform: translateY(-4px); border-color: var(--border-2); }
+.plan.featured {
+  background: linear-gradient(180deg, #1f1f1f 0%, #0e0e0e 100%);
+  border: 1px solid var(--signal);
+  box-shadow: 0 0 80px rgba(226,240,74,0.08);
+}
+.plan-popular {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--signal);
+  color: var(--obsidian);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 14px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.plan-name {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute-2);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.plan.featured .plan-name { color: var(--signal); }
+.plan-tagline {
+  color: rgba(255,255,255,0.5);
+  font-size: 14px;
+  margin-bottom: 32px;
+  min-height: 44px;
+  line-height: 1.5;
+}
+.plan-price {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.plan-price .currency { font-size: 20px; color: rgba(255,255,255,0.6); font-weight: 500; }
+.plan-price .amount {
+  font-size: 60px;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.plan-price .period { font-size: 14px; color: rgba(255,255,255,0.5); margin-left: 6px; }
+.plan-sub {
+  font-size: 13px;
+  color: var(--mute-2);
+  margin-bottom: 28px;
+}
+.plan-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  margin-bottom: 28px;
+  transition: all 0.2s;
+}
+.plan-cta.ghost {
+  background: transparent;
+  color: #FFF;
+  border: 0.5px solid var(--border-2);
+}
+.plan-cta.ghost:hover { background: rgba(255,255,255,0.05); border-color: var(--border-3); }
+.plan-cta.primary {
+  background: var(--signal);
+  color: var(--obsidian);
+  border: 0.5px solid var(--signal);
+}
+.plan-cta.primary:hover {
+  background: var(--signal-dim);
+  box-shadow: 0 8px 24px rgba(226,240,74,0.2);
+}
+.plan-cta svg { width: 14px; height: 14px; transition: transform 0.2s; }
+.plan-cta:hover svg { transform: translateX(3px); }
+.plan-features { list-style: none; flex: 1; }
+.plan-features li {
+  padding: 11px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.5;
+}
+.plan-features li svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 3px; color: var(--signal); }
+
+.trial-bar {
+  margin-top: 40px;
+  padding: 24px 32px;
+  background: linear-gradient(90deg, rgba(226,240,74,0.1), rgba(226,240,74,0.04));
+  border: 0.5px solid rgba(226,240,74,0.25);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.trial-bar-icon {
+  width: 44px; height: 44px;
+  background: var(--signal);
+  color: var(--obsidian);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.trial-bar-icon svg { width: 22px; height: 22px; }
+.trial-bar-text { flex: 1; min-width: 220px; }
+.trial-bar-text strong { color: #FFF; font-weight: 500; font-size: 15px; display: block; margin-bottom: 2px; }
+.trial-bar-text p { color: rgba(255,255,255,0.6); font-size: 13px; line-height: 1.5; }
+
+/* ── FAQ ────────────────────────────────────────── */
+.faq { padding: 120px 0; border-top: 0.5px solid var(--border); }
+.faq-list { max-width: 820px; margin: 60px auto 0; }
+.faq-item {
+  border-top: 0.5px solid var(--border);
+  padding: 24px 0;
+}
+.faq-item:last-child { border-bottom: 0.5px solid var(--border); }
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 500;
+  color: #FFF;
+  letter-spacing: -0.015em;
+  transition: color 0.2s;
+  list-style: none;
+  gap: 16px;
+}
+.faq-q::-webkit-details-marker { display: none; }
+.faq-q:hover { color: var(--signal); }
+.faq-item[open] .faq-q { color: var(--signal); }
+.faq-q-icon {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, background 0.2s;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+.faq-item[open] .faq-q-icon {
+  transform: rotate(45deg);
+  background: var(--signal);
+  color: var(--obsidian);
+}
+.faq-a {
+  padding-top: 16px;
+  color: rgba(255,255,255,0.65);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 700px;
+}
+
+/* ── FINAL CTA ──────────────────────────────────── */
+.final-cta {
+  padding: 140px 0 120px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 0.5px solid var(--border);
+}
+.final-cta-blob {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 900px; height: 450px;
+  background: var(--signal);
+  filter: blur(160px);
+  opacity: 0.1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.final-cta-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 60% 80% at center, black 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 80% at center, black 10%, transparent 70%);
+  pointer-events: none;
+}
+.final-cta-content { position: relative; z-index: 2; }
+.final-cta h2 {
+  font-size: clamp(40px, 7.5vw, 96px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  margin-bottom: 32px;
+  max-width: 900px;
+  margin-left: auto; margin-right: auto;
+}
+.final-cta h2 em { color: var(--signal); font-style: normal; }
+.final-cta h2 .serif { color: rgba(255,255,255,0.85); }
+.final-cta p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.6);
+  max-width: 540px;
+  margin: 0 auto 40px;
+}
+.final-cta-trust {
+  margin-top: 24px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ── FOOTER ─────────────────────────────────────── */
+footer {
+  border-top: 0.5px solid var(--border);
+  padding: 56px 0 40px;
+}
+.foot-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 0.5px solid var(--border);
+}
+@media (max-width: 720px) { .foot-top { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .foot-top { grid-template-columns: 1fr; gap: 32px; } }
+.foot-brand .logo { margin-bottom: 16px; }
+.foot-brand p {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 280px;
+}
+.foot-col h5 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--mute-2);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+.foot-col a {
+  display: block;
+  color: rgba(255,255,255,0.7);
+  font-size: 14px;
+  text-decoration: none;
+  padding: 5px 0;
+  transition: color 0.2s;
+}
+.foot-col a:hover { color: var(--signal); }
+.foot-bottom {
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ── REVEAL ON SCROLL ───────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="ag">ag</span><span class="less">less</span><span class="ai">.ai</span>
+    </a>
+    <div class="nav-links">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#segmentos">Para quem é</a>
+      <a href="#precos">Preços</a>
+      <a href="#testar" class="btn-cta">
+        Testar grátis
+        <svg viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-blob-2"></div>
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Marketing sem agência
+    </div>
+    <h1 class="hero-title">
+      <span class="line">Sua <span class="strike">agência</span></span>
+      <span class="line">foi substituída <span class="em">pela IA</span>.</span>
+    </h1>
+    <p class="hero-sub">
+      A Agless.ai cria criativos, escreve copy, configura e otimiza suas campanhas no Meta Ads. <strong>Automaticamente. 24 horas por dia.</strong> Por menos que um dia de freelancer.
+    </p>
+    <div class="hero-ctas">
+      <a href="#testar" class="btn-cta large">
+        Testar 7 dias grátis
+        <svg viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#como-funciona" class="btn-ghost">Ver como funciona</a>
+    </div>
+    <div class="hero-trust">
+      <span><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Sem cartão de crédito</span>
+      <span><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Cancele quando quiser</span>
+      <span><svg viewBox="0 0 16 16" fill="none"><path d="M2 8l4 4 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Primeira campanha no ar em 10 minutos</span>
+    </div>
+
+    <div class="hero-meta-preview">
+      <div class="hmp-stat">
+        <div class="hmp-stat-label">Criativos gerados</div>
+        <div class="hmp-stat-val" id="stat-creatives">0<span class="up">↑</span></div>
+      </div>
+      <div class="hmp-divider"></div>
+      <div class="hmp-stat">
+        <div class="hmp-stat-label">Campanhas ativas</div>
+        <div class="hmp-stat-val" id="stat-campaigns">0<span class="up">↑</span></div>
+      </div>
+      <div class="hmp-divider"></div>
+      <div class="hmp-stat">
+        <div class="hmp-stat-label">CPA médio</div>
+        <div class="hmp-stat-val" id="stat-cpa">R$ 0<span class="up">↓</span></div>
+      </div>
+      <div class="hmp-divider"></div>
+      <div class="hmp-stat">
+        <div class="hmp-stat-label">Otimizações/dia</div>
+        <div class="hmp-stat-val" id="stat-opts">0<span class="up">↑</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logo-strip">
+  <div class="container">
+    <div class="logo-strip-label">Integrada com</div>
+    <div class="logo-strip-marquee">
+      <span>Meta Ads</span>
+      <span>Freepik</span>
+      <span>Gemini</span>
+      <span>Nano Banana Pro</span>
+      <span>Claude</span>
+      <span>WhatsApp Business</span>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Agência tradicional vs. Agless.ai</div>
+      <h2 class="section-title">A conta não fecha mais.<br><em>E o mercado já sabe.</em></h2>
+      <p class="section-sub">Uma agência média cobra R$5.000 por mês para fazer o que a IA entrega por R$697. Abaixo, o confronto direto.</p>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-col old reveal">
+        <h3>Agência tradicional</h3>
+        <ul>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>R$ 3.500 a R$ 15.000 por mês de fee</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>Reunião semanal de alinhamento</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>Criativos cobrados à parte</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>Briefing, aprovação, edição, reenvio</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>Otimização uma vez por semana</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>Relatório mensal em PDF</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/></svg>Contrato de 6 a 12 meses</li>
+        </ul>
+      </div>
+      <div class="compare-col new reveal">
+        <h3><span class="dot"></span>Agless.ai</h3>
+        <ul>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#E2F04A" stroke-width="1.5" stroke-linecap="round"/></svg>A partir de R$ 297 por mês</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#E2F04A" stroke-width="1.5" stroke-linecap="round"/></svg>Zero reunião. Tudo em software.</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#E2F04A" stroke-width="1.5" stroke-linecap="round"/></svg>Criativos e copy inclusos</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#E2F04A" stroke-width="1.5" stroke-linecap="round"/></svg>Campanhas no ar em minutos</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#E2F04A" stroke-width="1.5" stroke-linecap="round"/></svg>Otimização contínua, 24/7</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#E2F04A" stroke-width="1.5" stroke-linecap="round"/></svg>Dashboard vivo, dados em tempo real</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="#E2F04A" stroke-width="1.5" stroke-linecap="round"/></svg>Sem fidelidade. Cancele quando quiser.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Como funciona</div>
+      <h2 class="section-title">Do briefing ao ar em <em>minutos</em>.<br>Sem humano no meio.</h2>
+      <p class="section-sub">Quatro etapas que antes levavam semanas. Agora acontecem enquanto você toma um café.</p>
+    </div>
+
+    <div class="how-steps">
+
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>A IA estuda sua concorrência</h3>
+          <p>Todo dia, analisamos as campanhas ativas dos seus concorrentes. Observamos os criativos que escalam, ângulos que funcionam e ofertas em teste. Você começa já sabendo o que o mercado está rodando.</p>
+          <span class="step-tag">Benchmark diário</span>
+        </div>
+        <div class="step-visual">
+          <div class="scanner">
+            <div class="scanner-line"></div>
+            <div class="scanner-ad">concorrente 1</div>
+            <div class="scanner-ad">concorrente 2</div>
+            <div class="scanner-ad">concorrente 3</div>
+            <div class="scanner-ad">concorrente 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>Gera criativos e copy na sua cara</h3>
+          <p>Com base no seu produto e no que está funcionando no segmento, a produzimos dezenas de criativos estáticos e variações de copy. Integrados as maiores soluções do mercado, garantimos qualidade visual de agência premium.</p>
+          <span class="step-tag">Qualidade de agência premium</span>
+        </div>
+        <div class="step-visual">
+          <div class="gen-grid">
+            <div class="gen-tile"></div>
+            <div class="gen-tile"></div>
+            <div class="gen-tile"></div>
+            <div class="gen-tile"></div>
+            <div class="gen-tile"></div>
+            <div class="gen-tile"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Sobe tudo no Meta Ads automaticamente</h3>
+          <p>A Agless configura sua campanha, conjunto, público, orçamento, posicionamento e lance. Você não precisa tocar em nada. É como ter um gestor de tráfego sênior sempre online, só que mais eficiente.</p>
+          <span class="step-tag">Setup automático</span>
+        </div>
+        <div class="step-visual">
+          <div class="meta-dash">
+            <div class="meta-dash-title">
+              <span>Campanhas no ar</span>
+              <span class="live"><span class="live-dot"></span>Live</span>
+            </div>
+            <div class="meta-dash-row"><span class="meta-dash-dot"></span><span class="meta-dash-name">BR_SIGNUP_v1</span><div class="meta-dash-bar"><div class="meta-dash-bar-fill"></div></div><span class="meta-dash-val">85%</span></div>
+            <div class="meta-dash-row"><span class="meta-dash-dot"></span><span class="meta-dash-name">BR_COLD_cpa</span><div class="meta-dash-bar"><div class="meta-dash-bar-fill"></div></div><span class="meta-dash-val">62%</span></div>
+            <div class="meta-dash-row"><span class="meta-dash-dot"></span><span class="meta-dash-name">BR_RTG_v3</span><div class="meta-dash-bar"><div class="meta-dash-bar-fill"></div></div><span class="meta-dash-val">94%</span></div>
+            <div class="meta-dash-row"><span class="meta-dash-dot"></span><span class="meta-dash-name">BR_LAL_TOP</span><div class="meta-dash-bar"><div class="meta-dash-bar-fill"></div></div><span class="meta-dash-val">73%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h3>Otimiza sozinha, sem parar</h3>
+          <p>Enquanto você dorme, a Agless testa, pausa o que não performa e escala o que converte. Reage a cada mudança de CPA e ROAS em tempo real. É a parte que nenhum humano faz melhor que uma IA. Aprende sozinha, melhora o resultado. Este é o coração do nosso diferencial.</p>
+          <span class="step-tag">Diferencial Agless</span>
+        </div>
+        <div class="step-visual">
+          <div class="opt-loop">
+            <div class="opt-circle">
+              <div class="opt-node">testa</div>
+              <div class="opt-node">pausa</div>
+              <div class="opt-node">escala</div>
+              <div class="opt-node">ajusta</div>
+            </div>
+            <div class="opt-center">24/7<br>ativo</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="segments" id="segmentos">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Para quem é</div>
+      <h2 class="section-title">Feito para quem precisa <em>vender</em>, não para quem quer prêmio de publicidade.</h2>
+      <p class="section-sub">A Agless funciona para qualquer negócio que anuncia no Meta. Alguns segmentos onde a IA está entregando resultado consistente:</p>
+    </div>
+
+    <div class="seg-grid">
+      <div class="seg-card reveal">
+        <div class="seg-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M3 5h14l-1.5 9H4.5L3 5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8" cy="17" r="1" fill="currentColor"/><circle cx="14" cy="17" r="1" fill="currentColor"/></svg>
+        </div>
+        <h4>E-commerce</h4>
+        <p>Moda, beleza, suplementos, casa, pets. Carrossel de produto, prova social, oferta — a IA monta o criativo que converte.</p>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h4>Infoprodutos e educação</h4>
+        <p>Cursos, mentorias, lançamentos. Copy persuasiva, VSL estático, teste de headline automático.</p>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 16V8l6-4 6 4v8M8 16v-4h4v4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Serviços locais</h4>
+        <p>Estética, odonto, fisioterapia, pet shop. Geração de leads qualificados com segmentação por raio de atuação.</p>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-icon">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="14" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>SaaS e apps</h4>
+        <p>Tráfego para trial, signup e demo. Mensagens por estágio de funil, adaptadas ao ciclo do produto.</p>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 17V5l6 4 6-4v12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="13" r="2" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h4>Fitness e saúde</h4>
+        <p>Academias, nutrição, coaching. Transformação antes/depois, desafios, preço promocional.</p>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M4 6l6 3 6-3M4 6v8l6 3 6-3V6M4 6l6-3 6 3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Gastronomia</h4>
+        <p>Restaurantes, delivery, cafés. Foto de produto, promoção de hora, criativos sazonais.</p>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-icon">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h4>Agências que se automatizam</h4>
+        <p>Plano Scale: agência usa a Agless para operar 5x mais contas com a mesma equipe. Margem muda de figura.</p>
+      </div>
+      <div class="seg-card reveal">
+        <div class="seg-icon">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M3 14l5-5 4 4 5-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 6h4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Qualquer negócio que vende pelo Meta</h4>
+        <p>Se você investe em tráfego pago, a Agless se adapta. A IA aprende o seu segmento em 48 horas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benchmark">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Comparativo de mercado</div>
+      <h2 class="section-title">Compare o que você paga hoje<br>com o que a <em>IA</em> entrega.</h2>
+    </div>
+
+    <div class="bench-table reveal">
+      <div class="bench-row header">
+        <div>Opção</div>
+        <div>Preço por mês</div>
+        <div>Criativo incluso</div>
+        <div>Escopo</div>
+      </div>
+      <div class="bench-row">
+        <div class="bench-name">Freelancer</div>
+        <div class="bench-price">R$ 500 a R$ 2k</div>
+        <div class="bench-incl">Não</div>
+        <div class="bench-scope">Só gestão básica de campanhas</div>
+      </div>
+      <div class="bench-row">
+        <div class="bench-name">Agência pequena</div>
+        <div class="bench-price">R$ 1.700 a R$ 5k</div>
+        <div class="bench-incl">Limitado</div>
+        <div class="bench-scope">Gestão + poucos criativos/mês</div>
+      </div>
+      <div class="bench-row">
+        <div class="bench-name">Agência sênior</div>
+        <div class="bench-price">R$ 5k a R$ 20k</div>
+        <div class="bench-incl">Sim</div>
+        <div class="bench-scope">Squad completo, otimização semanal</div>
+      </div>
+      <div class="bench-row us">
+        <div class="bench-name">Agless Growth</div>
+        <div class="bench-price">R$ 697</div>
+        <div class="bench-incl">Sim, 30/mês</div>
+        <div class="bench-scope">Tudo incluso + otimização 24/7</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="precos">
+  <div class="container">
+    <div class="pricing-head">
+      <div class="reveal">
+        <div class="eyebrow">Planos</div>
+        <h2 class="section-title">Escolha o tamanho.<br>A IA cuida do resto.</h2>
+      </div>
+      <div class="toggle reveal">
+        <button class="active" id="btn-month" onclick="setMode('month')">Mensal</button>
+        <button id="btn-year" onclick="setMode('year')">Anual<span class="save">−20%</span></button>
+      </div>
+    </div>
+
+    <div class="plans">
+
+      <div class="plan reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-tagline">Para testar sem risco e validar a ideia.</div>
+        <div class="plan-price">
+          <span class="currency">R$</span>
+          <span class="amount" id="p0">297</span>
+          <span class="period">/mês</span>
+        </div>
+        <div class="plan-sub">Sem fidelidade. Cancele quando quiser.</div>
+        <a href="#testar" class="plan-cta ghost">
+          Começar agora
+          <svg viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>10 criativos estáticos/mês</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copy por criativo</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Campanhas configuradas automaticamente</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Otimização contínua 24/7</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Benchmark semanal da concorrência</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Relatório mensal</li>
+        </ul>
+      </div>
+
+      <div class="plan featured reveal">
+        <div class="plan-popular">Mais popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-tagline">Para PMEs e e-commerces que querem escalar.</div>
+        <div class="plan-price">
+          <span class="currency">R$</span>
+          <span class="amount" id="p1">697</span>
+          <span class="period">/mês</span>
+        </div>
+        <div class="plan-sub">Sem fidelidade. Cancele quando quiser.</div>
+        <a href="#testar" class="plan-cta primary">
+          Testar 7 dias grátis
+          <svg viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>30 criativos estáticos/mês</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>2 criativos em vídeo/mês</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copy por criativo</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Campanhas configuradas automaticamente</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Otimização contínua 24/7</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Benchmark diário da concorrência</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Relatório semanal de performance</li>
+        </ul>
+      </div>
+
+      <div class="plan reveal">
+        <div class="plan-name">Scale</div>
+        <div class="plan-tagline">Para e-commerces grandes e agências que se automatizam.</div>
+        <div class="plan-price">
+          <span class="currency">R$</span>
+          <span class="amount" id="p2">1.497</span>
+          <span class="period">/mês</span>
+        </div>
+        <div class="plan-sub">Sem fidelidade. Cancele quando quiser.</div>
+        <a href="#testar" class="plan-cta ghost">
+          Falar com o time
+          <svg viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Criativos estáticos ilimitados</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>8 criativos em vídeo/mês</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Copy por criativo</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Campanhas ilimitadas e automáticas</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Otimização contínua 24/7</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Benchmark em tempo real</li>
+          <li><svg viewBox="0 0 16 16" fill="none"><path d="M4 8l3 3 5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Dashboard em tempo real</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="trial-bar reveal" id="testar">
+      <div class="trial-bar-icon">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+      <div class="trial-bar-text">
+        <strong>Teste 7 dias grátis — sem cartão de crédito.</strong>
+        <p>Acesso completo ao plano Growth. Se não converter, migra para o Starter automaticamente e sem cobrança.</p>
+      </div>
+      <a href="#" class="btn-cta large">
+        Começar teste
+        <svg viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Dúvidas</div>
+      <h2 class="section-title">Perguntas <em>que todo mundo faz.</em></h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary class="faq-q">É melhor que contratar uma agência?<span class="faq-q-icon">+</span></summary>
+        <div class="faq-a">Para 9 em cada 10 negócios que investem até R$30 mil por mês em Meta Ads, sim. A Agless entrega o mesmo resultado de uma agência boa por uma fração do custo, sem reunião, sem espera, sem briefing. Para contas muito grandes ou complexas, ainda recomendamos um gestor humano supervisionando.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">Preciso entender de tráfego pago para usar?<span class="faq-q-icon">+</span></summary>
+        <div class="faq-a">Não. Você nos conta o que vende e para quem. A IA faz o resto: benchmark, criativos, copy, configuração e otimização. Em 10 minutos de setup inicial, suas campanhas estão no ar.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">A verba de mídia está incluída no preço?<span class="faq-q-icon">+</span></summary>
+        <div class="faq-a">Não. A mensalidade da Agless é o valor do serviço. A verba que você investe nos anúncios vai direto para o Meta, como sempre foi. Você decide quanto investir e mantém controle total do orçamento.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">Como a IA otimiza as campanhas?<span class="faq-q-icon">+</span></summary>
+        <div class="faq-a">A Agless monitora CPA, ROAS, CTR e frequência em tempo real. Quando um criativo cai, ela pausa. Quando um conjunto converte acima da meta, ela escala orçamento. Testa novos públicos e ofertas constantemente — o equivalente a um gestor sênior trabalhando 24 horas por dia.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">Posso cancelar quando quiser?<span class="faq-q-icon">+</span></summary>
+        <div class="faq-a">Sim. Sem multa, sem fidelidade, sem letras miúdas. Você cancela pelo painel em 2 cliques.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">Quais segmentos funcionam melhor?<span class="faq-q-icon">+</span></summary>
+        <div class="faq-a">E-commerce, educação, infoprodutos, serviços locais, SaaS, fitness, moda, beleza, gastronomia. Qualquer negócio que hoje já investe em Meta Ads ou quer começar. A IA se adapta ao segmento e aprende com os dados das suas campanhas em 48 horas.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">Quem cria os vídeos?<span class="faq-q-icon">+</span></summary>
+        <div class="faq-a">A própria IA da Agless, usando integrações com Gemini, Nano Banana Pro e Freepik. Vídeos são limitados em quantidade por plano porque têm custo de processamento mais alto — por isso o Growth inclui 2 por mês e o Scale inclui 8 por mês.</div>
+      </details>
+      <details class="faq-item reveal">
+        <summary class="faq-q">Onde fica o meu acesso ao Meta Ads?<span class="faq-q-icon">+</span></summary>
+        <div class="faq-a">Com você. A Agless opera a sua conta via integração oficial do Meta, mas a conta permanece 100% sua. Se cancelar, leva tudo: campanhas, criativos, dados. Sem retenção, sem pegadinha.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="final-cta-grid"></div>
+  <div class="final-cta-blob"></div>
+  <div class="container final-cta-content">
+    <div class="reveal">
+      <h2>Deixe sua agência <em>aposentada</em>.</h2>
+      <p>7 dias grátis. Sem cartão. Setup em 10 minutos. Primeira campanha no ar hoje.</p>
+      <a href="#" class="btn-cta large">
+        Testar Agless.ai grátis
+        <svg viewBox="0 0 14 14" fill="none"><path d="M3 7h8M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <p class="final-cta-trust">Sem cartão de crédito · Cancele quando quiser</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <span class="ag">ag</span><span class="less">less</span><span class="ai">.ai</span>
+        </a>
+        <p>Marketing sem agência. A inteligência artificial que substitui agências tradicionais e entrega resultado em Meta Ads 24/7.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Produto</h5>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#segmentos">Para quem é</a>
+        <a href="#precos">Preços</a>
+        <a href="#">Integrações</a>
+      </div>
+      <div class="foot-col">
+        <h5>Empresa</h5>
+        <a href="#">Sobre</a>
+        <a href="#">Blog</a>
+        <a href="#">Cases</a>
+        <a href="#">Carreiras</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contato</h5>
+        <a href="mailto:hello@agless.ai">hello@agless.ai</a>
+        <a href="#">Suporte</a>
+        <a href="#">Termos de uso</a>
+        <a href="#">Privacidade</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Agless.ai — Marketing sem agência.</span>
+      <span>Operado por Neobankless Tecnologia Ltda.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  // Pricing toggle
+  const prices = {
+    month: ['297', '697', '1.497'],
+    year:  ['238', '558', '1.198']
+  };
+  window.setMode = function(m) {
+    ['p0','p1','p2'].forEach((id,i) => { document.getElementById(id).textContent = prices[m][i]; });
+    document.getElementById('btn-month').className = (m==='month'?'active':'');
+    document.getElementById('btn-year').className  = (m==='year'?'active':'');
+  };
+
+  // Nav scroll state
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Animated hero stats
+  const stats = [
+    { id: 'stat-creatives', from: 0, to: 142857, prefix: '', suffix: '' },
+    { id: 'stat-campaigns', from: 0, to: 3284, prefix: '', suffix: '' },
+    { id: 'stat-cpa', from: 18, to: 7, prefix: 'R$ ', suffix: ',42' },
+    { id: 'stat-opts', from: 0, to: 18492, prefix: '', suffix: '' }
+  ];
+  function fmt(n) { return Math.round(n).toLocaleString('pt-BR'); }
+  function animate(stat, duration = 2200) {
+    const el = document.getElementById(stat.id);
+    if (!el) return;
+    const arrow = stat.id === 'stat-cpa' ? '↓' : '↑';
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = stat.from + (stat.to - stat.from) * eased;
+      el.innerHTML = stat.prefix + fmt(val) + stat.suffix + '<span class="up">' + arrow + '</span>';
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  // trigger once hero is visible
+  setTimeout(() => stats.forEach(s => animate(s)), 1200);
+})();
+</script>
+
+</body>
+</html>
